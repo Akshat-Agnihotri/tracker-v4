@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>360R Tracker - Consistency Creates IITians</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div id="toast-container" class="toast-container"></div>
+
+        <header class="app-header animate-fade-in">
+            <div class="header-content">
+                <div class="logo-area">
+                    <div class="logo-glow"></div>
+                    <i class="fa-solid fa-graduation-cap logo-icon"></i>
+                    <div>
+                        <h1>360R Tracker</h1>
+                        <div class="subtitle">Consistency Creates IITians</div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <div id="cloud-status-btn" class="date-card glass btn-auth-trigger">
+                        <i class="fa-solid fa-cloud-sun text-accent"></i>
+                        <span id="cloud-status-text">Cloud Sync Inactive</span>
+                    </div>
+                    <div class="date-card glass">
+                        <i class="fa-regular fa-calendar-days text-accent"></i>
+                        <span id="current-date-display">-- --- ----</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-layout animate-slide-up delay-1">
+            <div class="workspace-column">
+                <div id="status-card" class="card glass status-absent">
+                    <div class="status-inner">
+                        <span class="status-label">Today's Standings</span>
+                        <div id="attendance-status-val" class="status-value">ABSENT</div>
+                        <p id="attendance-desc-text" class="status-subtext">You have not committed tracking checklist milestones for today yet. Mark your tasks below to update your status architecture live.</p>
+                    </div>
+                </div>
+
+                <div class="card glass">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fa-solid fa-list-check text-accent"></i> Checklist Milestones</h3>
+                        <span class="badge">Core Tasks</span>
+                    </div>
+                    <p class="card-desc">Complete all tasks daily to turn your dashboard green.</p>
+                    <div class="tasks-wrapper" id="tasks-container">
+                        <label class="task-row">
+                            <input type="checkbox" class="real-checkbox task-check-node" data-task-id="lectures">
+                            <span class="custom-checkbox"></span>
+                            <span class="task-text">Watch all scheduled daily PCM video lectures</span>
+                        </label>
+                        <label class="task-row">
+                            <input type="checkbox" class="real-checkbox task-check-node" data-task-id="notes">
+                            <span class="custom-checkbox"></span>
+                            <span class="task-text">Complete detailed running reference notes</span>
+                        </label>
+                        <label class="task-row">
+                            <input type="checkbox" class="real-checkbox task-check-node" data-task-id="dpp">
+                            <span class="custom-checkbox"></span>
+                            <span class="task-text">Solve Daily Practice Problems (DPPs) completely</span>
+                        </label>
+                        <label class="task-row">
+                            <input type="checkbox" class="real-checkbox task-check-node" data-task-id="revision">
+                            <span class="custom-checkbox"></span>
+                            <span class="task-text">Execute targeted concept active recall revision</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="card glass quote-card">
+                    <div class="quote-glow"></div>
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                    <p class="quote-text" id="motivation-quote-text">"The secret of getting ahead is getting started. Focus on small daily wins."</p>
+                    <span class="quote-author" id="motivation-author-text">— Operational Matrix Engine</span>
+                </div>
+            </div>
+
+            <div class="workspace-column">
+                <div class="card glass" style="padding:0.25rem 0;">
+                    <div class="streaks-container">
+                        <div class="streak-box">
+                            <div class="streak-icon-wrap bg-flame"><i class="fa-solid fa-fire text-orange"></i></div>
+                            <div class="streak-info">
+                                <span class="streak-label">Current Streak</span>
+                                <span id="current-streak-num" class="streak-val">0 Days</span>
+                            </div>
+                        </div>
+                        <div class="streak-box">
+                            <div class="streak-icon-wrap bg-trophy"><i class="fa-solid fa-trophy text-gold"></i></div>
+                            <div class="streak-info">
+                                <span class="streak-label">Longest Streak</span>
+                                <span id="longest-streak-num" class="streak-val">0 Days</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="mini-stat-card glass border-success">
+                        <span class="stat-lbl">Total Days Present</span>
+                        <span id="stat-total-present" class="stat-num text-success">0</span>
+                    </div>
+                    <div class="mini-stat-card glass border-failure">
+                        <span class="stat-lbl">Total Days Absent</span>
+                        <span id="stat-total-absent" class="stat-num text-failure">0</span>
+                    </div>
+                </div>
+
+                <div class="card glass analytics-charts-box">
+                    <h3 class="card-title"><i class="fa-solid fa-chart-pie text-accent"></i> Analytical Metrics</h3>
+                    <p class="card-desc">Visual evaluation breakdown for analytics metrics reporting.</p>
+                    <div class="charts-flex-wrapper">
+                        <div class="chart-container-half"><canvas id="donutChartCanvas"></canvas></div>
+                        <div class="chart-container-half"><canvas id="barChartCanvas"></canvas></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <section class="card glass heatmap-section animate-slide-up delay-2">
+            <div class="flex-header-wrap">
+                <div>
+                    <h3 class="card-title"><i class="fa-solid fa-cubes text-accent"></i> Analytics Consistency Grid Heatmap</h3>
+                    <p class="card-desc">Complete tracking mapping over your historical data matrix timeline blocks.</p>
+                </div>
+                <div class="heatmap-legend">
+                    <div class="legend-item"><span class="legend-sq bg-empty"></span><span>Unmarked</span></div>
+                    <div class="legend-item"><span class="legend-sq bg-present"></span><span>Present</span></div>
+                    <div class="legend-item"><span class="legend-sq bg-absent"></span><span>Absent</span></div>
+                </div>
+            </div>
+            <div class="heatmap-scroll-area" id="heatmap-scroll-container">
+                <div class="heatmap-grid-inner" id="heatmap-grid-dom"></div>
+            </div>
+        </section>
+    </div>
+
+    <div id="auth-modal" class="custom-modal">
+        <div class="modal-panel glass animate-scale-up">
+            <div class="modal-head">
+                <h3><i class="fa-solid fa-shield-halved text-accent"></i> Cloud Sync Account</h3>
+                <button id="close-auth-modal" class="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div id="auth-logged-out-view">
+                <p class="modal-desc">Synchronize tracking logs securely to preserve statistics matrix parameters across all workspace sessions.</p>
+                
+                <div class="auth-slider-wrapper">
+                    <div class="slide-controls">
+                        <input type="radio" name="slide" id="login-slide" checked>
+                        <input type="radio" name="slide" id="signup-slide">
+                        <label for="login-slide" class="slide login-label">Login</label>
+                        <label for="signup-slide" class="slide signup-label">Signup</label>
+                        <div class="slider-tab"></div>
+                    </div>
+                    
+                    <div class="form-container">
+                        <div class="form-inner" id="auth-form-inner">
+                            <form action="#" class="slide-form" id="login-form-element">
+                                <div class="auth-input-group">
+                                    <div class="input-with-icon">
+                                        <i class="fa-regular fa-envelope"></i>
+                                        <input type="email" id="login-email-input" class="auth-input" placeholder="Email Address" required autocomplete="username">
+                                    </div>
+                                    <div class="input-with-icon mt-3">
+                                        <i class="fa-solid fa-lock"></i>
+                                        <input type="password" id="login-password-input" class="auth-input" placeholder="Password" required autocomplete="current-password">
+                                    </div>
+                                </div>
+                                <div class="pass-link"><a href="#" id="forgot-password-trigger">Forgot password?</a></div>
+                                <button type="submit" class="btn-premium auth-main-btn mt-4">AUTHENTICATE ACCESS</button>
+                            </form>
+
+                            <form action="#" class="slide-form" id="signup-form-element">
+                                <div class="auth-input-group">
+                                    <div class="input-with-icon">
+                                        <i class="fa-regular fa-envelope"></i>
+                                        <input type="email" id="signup-email-input" class="auth-input" placeholder="Email Address" required autocomplete="email">
+                                    </div>
+                                    <div class="input-with-icon mt-3">
+                                        <i class="fa-solid fa-lock"></i>
+                                        <input type="password" id="signup-password-input" class="auth-input" placeholder="Create Password" required autocomplete="new-password">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn-premium auth-main-btn mt-4">INITIALIZE ACCOUNT</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-divider">or synchronize with</div>
+                <button id="google-auth-trigger" class="btn-google-auth">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="G" style="width:16px; height:16px; margin-right:4px;">
+                    Google Account Provider
+                </button>
+            </div>
+
+            <div id="auth-logged-in-view" class="hidden">
+                <div class="cloud-status-success">
+                    <i class="fa-solid fa-circle-check text-success"></i>
+                    <h4 id="user-display-email">user@domain.com</h4>
+                    <p>Continuous cloud pipeline running seamlessly</p>
+                </div>
+                <p class="modal-desc centered">Your checklist datasets are backed up securely inside our real-time synchronization database infrastructure clusters.</p>
+                <button id="auth-logout-trigger" class="btn-premium danger-btn">
+                    <span>LOGOUT & DISCONNECT PIPELINE</span>
+                    <i class="fa-solid fa-power-off" style="margin-left:6px;"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="calendar-modal" class="custom-modal">
+        <div class="modal-panel glass animate-scale-up">
+            <div class="modal-head">
+                <div class="calendar-nav-wrap">
+                    <button id="prev-month" class="cal-nav-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                    <h3 id="calendar-month">-- ----</h3>
+                    <button id="next-month" class="cal-nav-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <button id="close-calendar-modal" class="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="calendar-weekdays">
+                <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+            </div>
+            <div id="calendar-grid-ui"></div>
+            <div id="calendar-details" class="calendar-details">
+                <div class="empty-details-notice">
+                    <i class="fa-regular fa-hand-pointer"></i>
+                    <p>Select any date to review breakdown matrix</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dev-footer">Developed with ❤️ Akshat</div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
